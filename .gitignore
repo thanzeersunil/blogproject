@@ -1,0 +1,16 @@
+# Django
+__pycache__/
+*.pyc
+
+# Virtual environment
+env/
+venv/
+
+# Database
+db.sqlite3
+
+# Media files uploaded by users
+media/
+
+# Static build files
+staticfiles/

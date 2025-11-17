@@ -1,0 +1,117 @@
+{% extends 'user/base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<div class="container py-5 px-2 bg-white">
+    <div class="row px-4">
+        <div class="col-12">
+            {% if blog and blog.blog_img %}
+            <img class="img-fluid mb-4" src="{{ blog.blog_img.url }}" alt="Image">
+            {% endif %}
+            <h2 class="mb-3 font-weight-bold">{{ blog.title }}</h2>
+            <p><strong>Author: </strong> {{ blog.user.username }}</p>
+            <div class="d-flex">
+                <p class="mr-3 text-muted"><i class="fa fa-calendar-alt"></i>{{ blog.create_date }}</p><br>
+                <p class="mr-3 text-muted"><i class="fa fa-comments"></i>{{ comment_count }} Comments</p>
+            </div>
+            <p>{{ blog.content }}</p>
+        </div>
+
+        <div class="col-12 py-4">
+            <h3 class="mb-4 font-weight-bold">{{ comment_count }} Comments</h3>
+            <div class="media-body">
+                {% if comments %}
+                    {% for c in comments %}
+                        <div class="media-body" style="border:1px solid #ddd; padding:10px; margin-bottom:10px;">
+                            {% if c.user.userprofile.profile_pic %}
+                                <img src="{{ c.user.userprofile.profile_pic.url }}" alt="Image" class="mr-3 mt-1 rounded-circle" style="width:60px;">
+                            {% else %}
+                                <img src="{% static 'assets/img/profile.jpg' %}" alt="Image" class="mr-3 mt-1 rounded-circle" style="width:60px;">
+                            {% endif %}
+                            <h5>{{ c.user.username }}</h5><h6><small><i> commented on {{ c.cmt_date }}</i></small></h6>
+                            <p>{{ c.blog_cmt }}</p>
+                            {% if user == c.user %}
+                                <a href="{% url 'edit_comment' c.id %}" style="color:blue;">Edit</a>
+                            {% endif %}
+
+                            {% if user == c.user or user == blog.user %}
+                                <a href="{% url 'delete_comment' c.id %}" onclick="return confirm('Delete this comment?');" style="color:red;">Delete</a>
+                            {% endif %}
+                        </div>
+                    {% endfor%}
+                {% else %}
+                    <p>No comments yet</p>
+                {% endif %}
+            </div>
+        </div>
+                    
+        
+        <!-- add comment -->
+        <div class="col-12">
+            <h3 class="mb-4 font-weight-bold">Leave a comment</h3>
+            <form method="post">
+                {% csrf_token %}
+                 <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="comment" cols="30" rows="5" class="form-control" required></textarea>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Post</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+    <!-- <h2>{{ blog.title }}</h2>
+
+    <p><strong>Author:</strong> {{ blog.user.username }}</p>
+    <p><strong>Created on:</strong> {{ blog.create_date|date:"d M Y h:i A" }}</p>
+
+    {% if blog.blog_img %}
+        <img src="{{ blog.blog_img.url }}" width="300"><br><br>
+    {% endif %}
+
+    <p>{{ blog.content }}</p>
+
+    <br>
+    {% if user == blog.user %}
+        <a href="{% url 'edit_blog' blog.id %}">Edit</a> |
+        <a href="{% url 'delete_blog' blog.id %}">Delete</a>
+    {% endif %} -->
+
+    <!-- <hr>
+
+    {% if comments %}
+        {% for c in comments %}
+            <div style="border:1px solid #ddd; padding:10px; margin-bottom:10px;">
+                <p><strong>{{ c.user.username }}</strong> — 
+                    {{ c.cmt_date|date:"d M Y h:i A" }}</p>
+                <p>{{ c.blog_cmt }}</p>
+                {% if user == c.user %}
+                    <a href="{% url 'edit_comment' c.id %}" style="color:blue;">Edit</a> |
+                {% endif %}
+
+                {% if user == c.user or user == blog.user %}
+                    <a href="{% url 'delete_comment' c.id %}" onclick="return confirm('Delete this comment?');" style="color:red;">Delete</a>
+                {% endif %}
+            </div>
+        {% endfor%}
+    {% else %}
+            <p>No cooments yet</p>
+    {% endif %}
+
+    <hr> -->
+
+    <!-- <h3>Add comments</h3>
+    <form action="" method="POST">
+        {% csrf_token %}
+        <textarea name="comment" id="" rows="4" cols="20" required></textarea><br><br>
+        <button type="submit">Post Comment</button>
+    </form>
+    <br> -->
+    <!-- <a href="{% url 'home' %}">⬅ Back to Home</a> -->
+
+{% endblock %}

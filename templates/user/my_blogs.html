@@ -1,0 +1,49 @@
+{% extends 'user/base.html' %}
+
+{% load static %}
+
+{% block content %}
+<div class="container bg-white pt-5">
+    <h2>My Blogs</h2>
+    <!-- <p><a href="{% url 'home' %}">Home</a></p> -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} mt-2">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- <a href="{% url 'create_blog' %}">Create New Blog</a>
+    <br><br> -->
+
+    {% if blogs %}
+        <table class="table table-hover" border="1" cellpadding="5">
+            <thead>
+                <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Created</th>
+                <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for blog in blogs %}
+                <tr>
+                <td>{{ blog.title}}</td>
+                <td>{{ blog.create_date|date:"d M Y - h:i A" }}</td>
+                <td>
+                    <a class="btn btn-successbtn btn-outline-success" href="{% url 'blog_detail' blog.id %}">View</a>
+                    <a class="btn btn-outline-warning" href="{% url 'edit_blog' blog.id %}">Edit</a>
+                    <a class="btn btn-outline-danger" href="{% url 'delete_blog' blog.id %}">Delete</a>
+                </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %} 
+        <p>You have not created a blog yet</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

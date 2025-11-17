@@ -1,0 +1,75 @@
+{% extends 'user/base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<!-- <div class="container bg-white pt-5">
+    <h2>{% if blog %}Edit Blog{% else %}Create Blog{% endif %}</h2>
+
+    {% for message in messages %}
+        <p style="color:green">{{ message }}</p>
+    {% endfor %}
+
+    <form method="post" enctype="multipart/form-data" id="contactForm">
+        {% csrf_token %}
+        <div class="col-md-12 pb-5">
+            <div>
+                <div>
+                    <label for="">Title</label>
+                    <input type="text" name="title" value="{{ blog.title|default:'' }}" class="form-control"required>
+                </div>
+                <div>
+                    <label for="">Content</label>
+                    <textarea name="content" id="" rows="8" cols="20" class="form-control" required>{{ blog.content|default:'' }}</textarea>
+                </div>
+                <div>
+                    <label for="">Blog Image</label>
+                    {% if blog and blog.blog_img %}
+                        <img src="{{ blog.blog_img.url }}" alt="" width="150">
+                    {% endif %}
+                    <input type="file" name="blog_img" class="form-control">
+                </div>
+                <div>
+                    <button class="btn btn-primary" type="submit">
+                        {% if blog %}Update Blog{% else %}Create Blog{% endif %}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div> -->
+    <div class="container bg-white pt-5">
+    <h2>{% if blog %}Edit Blog{% else %}Create Blog{% endif %}</h2>
+
+    {% for message in messages %}
+    <p class="alert alert-{{ message.tags }} mt-2">{{ message }}</p>
+    {% endfor %}
+
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label for="">Title</label>
+        <input class="form-control" type="text" name="title" value="{{ blog.title|default:'' }}" required>
+        <br><br>
+
+
+        <label for="">Content</label>
+        <textarea class="form-control" name="content" id="" rows="5" cols="20" required>{{ blog.content|default:'' }}</textarea>
+        <br><br>
+
+        <label for="">Blog Image</label>
+        {% if blog and blog.blog_img %}
+            <img src="{{ blog.blog_img.url }}" alt="" width="150">
+        {% endif %}
+        <input type="file" name="blog_img" id="">
+        <br><br>
+
+        <button class="btn btn-primary" type="submit">
+            {% if blog %}Update Blog{% else %}Create Blog{% endif %}
+        </button>
+    </form>
+    <br> 
+    <!-- <a href="{% url 'my_blogs' %}">Back to My Blogs</a> -->
+    </div>
+
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'user/base.html' %}
+
+{% load static %}
+
+{% block content %}
+<div class="container bg-white pt-5">
+    <h2>Edit Comment</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <textarea name="comment" rows="4" cols="50" required>{{ comment.blog_cmt }}</textarea><br><br>
+        <button class="btn btn-primary" type="submit">Update Comment</button>
+    </form>
+    <br>
+    <a href="{% url 'blog_detail' comment.blog.id %}">Back</a>
+</div>
+
+{% endblock %}

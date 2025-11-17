@@ -1,0 +1,44 @@
+{% extends 'user/base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<div class="container bg-white pt-5">
+    <h2>My Profile</h2>
+    {% for message in messages %}
+      <p class="alert alert-{{ message.tags }} mt-2">{{ message }}</p>
+    {% endfor %}
+    
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      <label>Username:</label><br>
+      <input type="text" name="username" value="{{ user.username }}" class="form-control"><br>
+    
+      <label>First Name:</label><br>
+      <input type="text" name="first_name" value="{{ user.first_name }}" class="form-control"><br>
+    
+      <label>Last Name:</label><br>
+      <input type="text" name="last_name" value="{{ user.last_name }}" class="form-control"><br>
+    
+      <label>Email:</label><br>
+      <input type="email" name="email" value="{{ user.email }}" class="form-control"><br>
+    
+      <label>Contact Number:</label><br>
+      <input type="text" name="contact_number" value="{{ profile.contact_number }}" class="form-control"><br>
+    
+      <label>Profile Picture:</label><br>
+      {% if profile.profile_pic %}
+        <img src="{{ profile.profile_pic.url }}" width="100" height="100"><br>
+      {% endif %}
+      <input type="file" name="profile_pic" class="form-control"><br>
+    
+      <label>New Password (leave blank if no change):</label><br>
+      <input type="password" name="password" class="form-control"><br>
+    
+      <button class="btn btn-primary" type="submit">Update Profile</button><br><br>
+    </form>
+
+    <!-- <p><a href="{% url 'home' %}">Home</a></p> -->
+  </div>  
+{% endblock %}

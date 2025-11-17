@@ -1,0 +1,117 @@
+{% extends 'admin/dashboard.html' %}
+
+{% load static %}
+
+{% block content %}
+    <br>
+    <form class="d-none d-md-flex ms-4" method="get">
+        <input type="text" name="q" value="{{ query|default_if_none:'' }}" placeholder="Search">
+        <button  type="submit">Search</button>
+    </form>
+
+    <!-- <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Author</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for post in posts %}
+        <tr>
+            <td>{{ post.id }}</td>
+            <td>{{ post.user.username }}</td>
+            <td>{{ post.title }}</td>
+
+            <td>
+                {% if post.blog_status %}
+                    Active
+                {% else %}
+                    Blocked
+                {% endif %}
+            </td>
+            <td>
+                {% if post.blog_status %}
+                    <a href="{% url 'block_post' post.id %}" onclick="return confirm('Are you sure you want to BLOCK this post?');">
+                        Block
+                    </a>
+                {% else %}
+                    <a href="{% url 'unblock_post' post.id %}" onclick="return confirm('Are you sure you want to UNBLOCK this post?');">
+                        Unblock
+                    </a>
+                {% endif %}
+                | <a href="{% url 'delete_post' post.id %}" onclick="return confirm('Are you sure you want to DELETE this post? This action cannot be undone.');">
+                    Delete
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table> -->
+
+
+    <div class="container-fluid pt-4 px-4">
+        <div class="bg-light text-center rounded p-4">
+            <div class="table-responsive">
+                <h3>Manage Posts</h3>
+                <table class="table text-start align-middle table-bordered table-hover mb-0">
+                    <thead>
+                        <tr class="text-dark">
+                            <th scope="col">Id</th>
+                            <th scope="col">Author</th>
+                            <th scope="col">Title</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for post in posts %} 
+                        <tr>
+                            <td>{{ post.id }}</td>
+                            <td>{{ post.user.username }}</td>
+                            <td>{{ post.title }}</td>
+                            <td>
+                                {% if post.blog_status %}
+                                    Active
+                                {% else %}
+                                    Blocked
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if post.blog_status %}
+                                <a class="btn btn-outline-primary" href="{% url 'block_post' post.id %}" onclick="return confirm('Are you sure you want to BLOCK this post?');">
+                                    Block
+                                </a>
+                                {% else %}
+                                <a class="btn btn-outline-success" href="{% url 'unblock_post' post.id %}" onclick="return confirm('Are you sure you want to UNBLOCK this post?');">
+                                    Unblock
+                                </a>
+                                {% endif %}
+                                <a class="btn btn-outline-warning" href="{% url 'blog_detail' post.id %}" target="_blank">View</a>
+                                <a class="btn btn-outline-danger" href="{% url 'delete_post' post.id %}" onclick="return confirm('Are you sure you want to DELETE this post? This action cannot be undone.');">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        {% if posts.has_previous %}
+            <a href="?page={{ posts.previous_page_number }}{% if query %}&q={{ query }}{% endif %}">Previous</a>
+        {% endif %}
+
+        &nbsp; Page {{ posts.number }} of {{ posts.paginator.num_pages }} &nbsp;
+
+        {% if posts.has_next %}
+            <a href="?page={{ posts.next_page_number }}{% if query %}&q={{ query }}{% endif %}">Next</a>
+        {% endif %}
+    </div>
+
+    <br><br>
+
+{% endblock %}

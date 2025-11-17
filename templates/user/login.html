@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Home</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="Free Website Template" name="keywords">
+        <meta content="Free Website Template" name="description">
+
+        <!-- Favicon -->
+        <link href="{% static 'assets/img/favicon.ico' %}" rel="icon">
+
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:300;400;600;700;800&display=swap" rel="stylesheet">
+
+        <!-- Font Awesome -->
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+        <!-- Customized Bootstrap Stylesheet -->
+        <link href="{% static 'assets/css/style.css' %}" rel="stylesheet">
+    </head>
+
+    <body>
+        <div class="wrapper">
+            <div class="content">
+                <!-- Navbar Start -->
+                <div class="container p-0">
+                    <nav class="navbar navbar-expand-lg bg-secondary navbar-dark">
+                        <a href="" class="navbar-brand d-block d-lg-none">Navigation</a>
+                        <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                            <div class="navbar-nav m-auto">
+                                <p class="nav-item nav-link disabled" href="{% url 'login' %}" disabled>Don't have an account? </p>
+                                <a class="nav-item nav-link" href="{% url 'register' %}">Register</a>
+                            </div>
+                        </div>
+                    </nav>
+            	</div>
+	<div class="container bg-white pt-5">
+	<h2>Login</h2>
+
+	<form method="POST">
+  		{% csrf_token %}
+  	<label>Username:</label>
+  	<input type="text" name="username"><br><br>
+
+  	<label>Password:</label>
+  	<input type="password" name="password"><br><br>
+
+  	<button class="btn btn-primary" type="submit">Login</button>
+	</form>
+
+	<p><a href="{% url 'forgot_password' %}">Forgot password?</a></p>
+
+
+		{% for message in messages %}
+  			<p class="alert alert-{{ message.tags }} mt-2">{{ message }}</p>
+		{% endfor %}
+
+	<!-- <p>Don't have an account? <a href="{% url 'register' %}">Register here</a></p> -->
+	</div>
+	<!-- Footer Start -->
+                <div class="container py-4 bg-secondary text-center">
+                    <p class="m-0 text-white">
+                        &copy; <a class="text-white font-weight-bold" href="#">Your Site Name</a>. All Rights Reserved. Designed by <a class="text-white font-weight-bold" href="https://htmlcodex.com">HTML Codex</a>
+                    </p>
+                </div>
+                <!-- Footer End -->
+            </div>
+        </div>
+        
+        
+        <!-- JavaScript Libraries -->
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+        <script src="{% static 'assets/lib/easing/easing.min.js' %}"></script>
+        <script src="{% static 'assets/lib/waypoints/waypoints.min.js' %}"></script>
+
+        <!-- Contact Javascript File -->
+        <script src="{% static 'assets/mail/jqBootstrapValidation.min.js' %}"></script>
+        <script src="{% static 'assets/mail/contact.js' %}"></script>
+
+        <!-- Template Javascript -->
+        <script src="{% static 'assets/js/main.js' %}"></script>
+    </body>
+</html>

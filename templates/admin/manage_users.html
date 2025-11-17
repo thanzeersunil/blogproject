@@ -1,0 +1,60 @@
+{% extends 'admin/dashboard.html' %}
+
+{% load static %}
+
+{% block content %}
+ 
+    <br>
+    <form class="d-none d-md-flex ms-4" method="get">
+        <input type="text" name="q" value="{{ query|default_if_none:'' }}" placeholder="Search">
+        <button type="submit">Search</button>
+    </form>
+
+
+<div class="container-fluid pt-4 px-4">
+    <div class="bg-light text-center rounded p-4">
+        <div class="table-responsive">
+            <h3>Manage Users</h3>    
+            <table class="table text-start align-middle table-bordered table-hover mb-0">
+                <tr class="text-dark">
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for u in users %}
+                <tr>
+                    <td>{{ u.id }}</td>
+                    <td>{{ u.username }}</td>
+                    <td>{{ u.email }}</td>
+                    <td>
+                        {% if u.is_active %}
+                            Active
+                        {% else %}
+                            Blocked
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if u.is_active %}
+                            <a class="btn btn-outline-primary" href="{% url 'block_user' u.id %}" onclick="return confirm('Are you sure you want to BLOCK this user?');">
+                                Block
+                            </a>
+                        {% else %}
+                            <a class="btn btn-outline-success" href="{% url 'unblock_user' u.id %}" onclick="return confirm('Are you sure you want to UNBLOCK this user?');">
+                                Unblock
+                            </a>
+                        {% endif %}
+                            <a class="btn btn-outline-danger" href="{% url 'delete_user' u.id %}" onclick="return confirm('Are you sure you want to DELETE this user permanently? This cannot be undone.');">
+                                Delete
+                            </a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
